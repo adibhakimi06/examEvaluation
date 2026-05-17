@@ -1,26 +1,50 @@
-no = 0
-num = int(input("Number of students: "))
 students = []
 
-while (num > 0):
-
+# Number of students validation
+while True:
     try:
+        num = int(input("Number of students: "))
+
+        if num <= 0:
+            print("Please enter a positive integer.")
+            continue
+
+        break
+
+    except ValueError:
+        print("Invalid input. Please enter integers only.")
+
+
+no = 0
+
+while True:
+
+    # Name validation
+    while True:
+
         name = input("Name: ")
 
-        # Check name
-        if not name.replace(" ", "").isalpha():
-            raise ValueError("Name must contain letters only.")
+        if name.replace(" ", "").isalpha():
+            break
 
-        marks = int(input("Marks: "))
+        print("Invalid name. Use letters only.")
 
-        # Check positive marks
-        if marks < 0:
-            raise ValueError("Marks cannot be negative.")
+    # Marks validation
+    while True:
 
-    except ValueError as e:
-        print("Error:", e)
-        continue
+        try:
+            marks = int(input("Marks: "))
 
+            if marks < 0:
+                print("Marks cannot be negative.")
+                continue
+
+            break
+
+        except ValueError:
+            print("Invalid input. Enter integer numbers only.")
+
+    # Grade system
     if marks >= 90:
         grade = "A+"
     elif marks >= 80:
@@ -49,7 +73,9 @@ while (num > 0):
     if no == num:
         break
 
-print("\nName | Marks | Grade")
+
+print("\n===== SUMMARY =====")
+print("Name | Marks | Grade")
 
 for student in students:
     print(student[0], "|", student[1], "|", student[2])
