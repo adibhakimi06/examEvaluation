@@ -1,44 +1,55 @@
 no = 0
-num = int(input("Number of students:"))
-students =[]
+num = int(input("Number of students: "))
+students = []
 
-while(True):
+while (num > 0):
 
-    #num = int(input("Number of students:"))
-    name = input("Name: ")
-    marks = int(input("Marks: "))
+    try:
+        name = input("Name: ")
 
-    if (marks>=90):
+        # Check name
+        if not name.replace(" ", "").isalpha():
+            raise ValueError("Name must contain letters only.")
+
+        marks = int(input("Marks: "))
+
+        # Check positive marks
+        if marks < 0:
+            raise ValueError("Marks cannot be negative.")
+
+    except ValueError as e:
+        print("Error:", e)
+        continue
+
+    if marks >= 90:
         grade = "A+"
-    elif (marks>=80):
+    elif marks >= 80:
         grade = "A"
-    elif (marks>=70):
+    elif marks >= 70:
         grade = "A-"
-    elif (marks>=65):
+    elif marks >= 65:
         grade = "B+"
-    elif (marks>=60):
+    elif marks >= 60:
         grade = "B"
-    elif (marks>=55):
+    elif marks >= 55:
         grade = "B-"
-    elif (marks>=50):
+    elif marks >= 50:
         grade = "C"
-    elif (marks>=45):
+    elif marks >= 45:
         grade = "D"
-    elif (marks>=40):
+    elif marks >= 40:
         grade = "E"
-#   elif (marks<=39):
-#        print(name, "F")
-    else: grade = "F"
-
-    #print(name, " | Grade: ", grade , " | Marks: ", marks)
+    else:
+        grade = "F"
 
     students.append([name, marks, grade])
 
-    no +=1
-    if (no==num):
+    no += 1
+
+    if no == num:
         break
 
 print("\nName | Marks | Grade")
 
 for student in students:
-    print(student[0], " | ", student[1], " | ", student[2])
+    print(student[0], "|", student[1], "|", student[2])
